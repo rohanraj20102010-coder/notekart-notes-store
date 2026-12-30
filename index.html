@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NoteKart — PDF Notes for All Classes | Study Store</title>
+<meta name="description" content="Demo storefront inspired by Amazon & Flipkart for buying PDF notes for Class 1-12, college and competitive exams.">
+<style>
+  :root{
+    --navy:#131921; --navy2:#232f3e; --blue:#2874f0; --yellow:#ffd814; --orange:#ff9f00;
+    --bg:#eaeded; --card:#fff; --ink:#0f1111; --muted:#565959; --green:#067d62; --red:#cc0c39;
+    --line:#d5d9d9; --radius:10px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+  button{font-family:inherit;cursor:pointer}
+  a{color:var(--blue)}
+
+  /* ---------- top demo strip ---------- */
+  .demo-strip{background:#fff3cd;border-bottom:1px solid #e6c860;color:#664d03;font-size:13px;text-align:center;padding:8px 14px}
+  .demo-strip b{color:#cc0c39}
+
+  /* ---------- header (Amazon-style dark bar) ---------- */
+  header{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff}
+  .header-row{display:flex;align-items:center;gap:10px;padding:10px 16px;flex-wrap:wrap}
+  .logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:#fff;border:1px solid transparent;padding:6px 8px;border-radius:3px}
+  .logo:hover{border-color:#fff}
+  .logo-mark{background:var(--yellow);color:#111;font-weight:900;padding:7px 9px;border-radius:6px;font-size:20px;line-height:1}
+  .logo-name{font-size:22px;font-weight:700;letter-spacing:-.5px}
+  .logo-name span{color:var(--orange)}
+  .logo-sub{font-size:10px;color:#ccc;display:block;font-weight:400;letter-spacing:.4px}
+  .deliver{border:1px solid transparent;padding:6px 8px;border-radius:3px;font-size:12px;line-height:1.35;background:none;color:#fff;text-align:left}
+  .deliver:hover{border-color:#fff}
+  .deliver b{font-size:14px}
+  .search{flex:1;display:flex;min-width:220px;height:42px;border-radius:4px;overflow:hidden}
+  .search select{background:#f3f3f3;border:0;border-right:1px solid #cdcdcd;padding:0 8px;font-size:13px;max-width:120px}
+  .search input{flex:1;border:0;padding:0 12px;font-size:15px;outline:none;min-width:0}
+  .search button{background:var(--yellow);border:0;width:48px;font-size:18px}
+  .search button:hover{background:#f7ca00}
+  .head-link{border:1px solid transparent;background:none;color:#fff;padding:6px 8px;border-radius:3px;font-size:12px;line-height:1.35;text-align:left}
+  .head-link:hover{border-color:#fff}
+  .head-link b{font-size:14px}
+  .cart-btn{position:relative;background:none;border:1px solid transparent;color:#fff;padding:6px 10px;border-radius:3px;font-size:22px}
+  .cart-btn:hover{border-color:#fff}
+  .cart-count{position:absolute;top:2px;left:50%;transform:translateX(-50%);background:var(--orange);color:#111;font-size:13px;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+  .cart-label{font-size:12px;display:block;margin-top:2px}
+
+  .subnav{background:var(--navy2);display:flex;gap:4px;padding:6px 16px;overflow-x:auto;white-space:nowrap}
+  .subnav button{background:none;border:1px solid transparent;color:#fff;font-size:14px;padding:6px 10px;border-radius:3px}
+  .subnav button:hover{border-color:#fff}
+  .subnav button.active{background:var(--blue);border-color:var(--blue);font-weight:700}
+  .subnav .deal-link{color:var(--yellow)!important;font-weight:700}
+
+  /* ---------- hero ---------- */
+  .hero{max-width:1400px;margin:0 auto;padding:18px 16px 0}
+  .hero-card{background:linear-gradient(100deg,#0f2a5c 0%,#2874f0 55%,#0ea5a4 100%);color:#fff;border-radius:var(--radius);padding:30px 28px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+  .hero-card h1{margin:0 0 8px;font-size:clamp(24px,4vw,38px);line-height:1.15}
+  .hero-card p{margin:0;max-width:560px;color:#e8f1ff;font-size:15px;line-height:1.5}
+  .hero-stats{display:flex;gap:12px;flex-wrap:wrap}
+  .stat{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:8px;padding:12px 16px;text-align:center;min-width:104px}
+  .stat b{font-size:20px;display:block}
+  .stat span{font-size:12px;color:#dbeafe}
+  .hero-cta{margin-top:16px;background:var(--yellow);color:#111;border:0;border-radius:20px;padding:10px 20px;font-weight:700;font-size:14px}
+  .hero-cta:hover{background:#f7ca00}
+
+  /* ---------- caveat banner ---------- */
+  .caveat-banner{max-width:1400px;margin:14px auto 0;padding:0 16px}
+  .caveat-banner-inner{background:#fff8e6;border:2px dashed #e6a817;border-radius:var(--radius);padding:14px 18px}
+  .caveat-banner-inner summary{font-weight:700;cursor:pointer;color:#7a5200}
+  .caveat-banner-inner ul{margin:10px 0 2px;padding-left:20px;color:#5c4a12;font-size:14px;line-height:1.55}
+
+  /* ---------- layout ---------- */
+  .layout{max-width:1400px;margin:0 auto;padding:16px;display:grid;grid-template-columns:230px 1fr;gap:16px;align-items:start}
+  .filters{background:var(--card);border-radius:var(--radius);padding:16px;position:sticky;top:128px}
+  .filters h3{margin:2px 0 12px;font-size:16px}
+  .filters h4{margin:16px 0 8px;font-size:14px}
+  .filters label{display:flex;align-items:center;gap:8px;font-size:14px;padding:4px 0;cursor:pointer}
+  .filters select,.filters input[type=text]{width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;font-size:14px;background:#fff}
+  .price-row{display:flex;gap:6px;align-items:center}
+  .price-row input{width:100%;padding:7px;border:1px solid var(--line);border-radius:6px}
+  .clear-btn{width:100%;margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px;font-size:13px}
+  .clear-btn:hover{background:#f0f2f2}
+  .caveat-mini{margin-top:18px;background:#fdf2f2;border:1px solid #f3c2c2;border-radius:8px;padding:10px;font-size:12px;line-height:1.5;color:#7a1f1f}
+  .caveat-mini b{color:var(--red)}
+
+  .toolbar{background:var(--card);border-radius:var(--radius);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .toolbar .result-count{font-size:14px;color:var(--muted)}
+  .toolbar .result-count b{color:var(--ink)}
+  .sort-box{display:flex;align-items:center;gap:8px;font-size:13px}
+  .sort-box select{padding:7px;border:1px solid var(--line);border-radius:6px;background:#f0f2f2}
+
+  /* ---------- product grid ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+  .product{background:var(--card);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;border:1px solid transparent}
+  .product:hover{border-color:#c8d0d0;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+  .cover{height:168px;position:relative;display:flex;align-items:center;justify-content:center;color:#fff;text-align:center;padding:16px}
+  .cover .code{font-size:30px;font-weight:900;letter-spacing:1px;text-shadow:0 2px 8px rgba(0,0,0,.25)}
+  .cover .cover-sub{font-size:12px;opacity:.9;letter-spacing:2px;text-transform:uppercase;margin-top:4px}
+  .cover-lines{position:absolute;inset:auto 18px 14px;height:26px;background:repeating-linear-gradient(#ffffff55 0 2px,transparent 2px 8px);border-radius:2px}
+  .badge{position:absolute;top:10px;left:0;background:var(--red);color:#fff;font-size:11px;font-weight:700;padding:4px 8px;border-top-right-radius:3px;border-bottom-right-radius:3px}
+  .badge.best{background:#b12704}
+  .badge.new{background:var(--green)}
+  .wish{position:absolute;top:8px;right:8px;background:#fff;border:1px solid var(--line);width:32px;height:32px;border-radius:50%;font-size:15px;color:#888}
+  .wish.active{color:var(--red);border-color:var(--red)}
+  .c1{background:linear-gradient(135deg,#2874f0,#172f6b)} .c2{background:linear-gradient(135deg,#0ea5a4,#065f5e)}
+  .c3{background:linear-gradient(135deg,#f97316,#9a3412)} .c4{background:linear-gradient(135deg,#8b5cf6,#4c1d95)}
+  .c5{background:linear-gradient(135deg,#dc2626,#7f1d1d)} .c6{background:linear-gradient(135deg,#059669,#064e3b)}
+  .c7{background:linear-gradient(135deg,#2563eb,#0ea5e9)} .c8{background:linear-gradient(135deg,#db2777,#831843)}
+  .product-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .meta{font-size:12px;color:var(--blue);text-transform:uppercase;letter-spacing:.4px;font-weight:700}
+  .product h3{margin:0;font-size:16px;line-height:1.35;font-weight:600}
+  .product h3:hover{color:#c7511f}
+  .seller{font-size:12px;color:var(--muted)}
+  .rating{display:flex;align-items:center;gap:6px;font-size:13px}
+  .stars{background:var(--green);color:#fff;font-size:12px;font-weight:700;padding:2px 6px;border-radius:3px}
+  .rating a{font-size:13px;text-decoration:none}
+  .rating a:hover{text-decoration:underline;color:#c7511f}
+  .page-info{font-size:12px;color:var(--muted)}
+  .price-row2{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:2px}
+  .price{font-size:20px;font-weight:600}
+  .price small{font-size:12px;vertical-align:top}
+  .mrp{font-size:13px;color:var(--muted);text-decoration:line-through}
+  .off{font-size:13px;color:var(--green)}
+  .delivery{font-size:12px;color:var(--muted)}
+  .delivery b{color:var(--green)}
+  .product-actions{margin-top:auto;padding-top:8px;display:flex;flex-direction:column;gap:8px}
+  .btn-cart{background:var(--yellow);border:1px solid #fcd200;border-radius:16px;padding:9px;font-size:14px;width:100%}
+  .btn-cart:hover{background:#f7ca00}
+  .btn-cart.in-cart{background:#fff;border-color:var(--green);color:var(--green);font-weight:700}
+  .btn-buy{background:var(--orange);border:1px solid #ff8f00;border-radius:16px;padding:9px;font-size:14px;width:100%}
+  .btn-buy:hover{background:#fa8900}
+  .btn-preview{background:#fff;border:1px solid var(--line);border-radius:16px;padding:7px;font-size:13px;width:100%}
+  .btn-preview:hover{background:#f0f2f2}
+  .empty{background:var(--card);border-radius:var(--radius);padding:48px 20px;text-align:center;color:var(--muted)}
+  .empty h3{color:var(--ink)}
+
+  /* ---------- sections ---------- */
+  .section{max-width:1400px;margin:0 auto;padding:0 16px 18px}
+  .how-grid,.caveat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .how-card,.caveat-card{background:var(--card);border-radius:var(--radius);padding:18px}
+  .how-card .num{background:var(--blue);color:#fff;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;margin-bottom:10px}
+  .how-card h3,.caveat-card h3{margin:0 0 8px;font-size:16px}
+  .how-card p,.caveat-card p{margin:0;font-size:14px;line-height:1.55;color:var(--muted)}
+  .caveat-card{border-top:4px solid var(--red)}
+  .caveat-card.warn{border-top-color:#e6a817}
+  .section-head{display:flex;align-items:center;gap:12px;margin:6px 0 14px}
+  .section-head h2{margin:0;font-size:22px}
+  .section-head .rule{flex:1;height:1px;background:#c9d1d1}
+
+  footer{background:var(--navy2);color:#ddd;margin-top:8px}
+  .foot-top{background:#37475a;color:#fff;text-align:center;padding:14px;font-size:13px;cursor:pointer;border:0;width:100%}
+  .foot-top:hover{background:#485769}
+  .foot-grid{max-width:1100px;margin:0 auto;padding:36px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;font-size:13px;line-height:1.7}
+  .foot-grid h4{color:#fff;margin:0 0 10px;font-size:15px}
+  .foot-grid a{color:#ddd;text-decoration:none;display:block}
+  .foot-grid a:hover{text-decoration:underline}
+  .foot-legal{background:var(--navy);text-align:center;padding:18px 16px;font-size:12px;color:#aaa;line-height:1.6}
+
+  /* ---------- cart drawer ---------- */
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:80;display:none}
+  .overlay.open{display:block}
+  .drawer{position:fixed;top:0;right:0;height:100dvh;width:min(420px,94vw);background:#fff;z-index:90;transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column}
+  .drawer.open{transform:none}
+  .drawer-head{display:flex;justify-content:space-between;align-items:center;padding:16px;border-bottom:1px solid var(--line)}
+  .drawer-head h2{margin:0;font-size:19px}
+  .icon-btn{background:none;border:0;font-size:20px}
+  .drawer-body{flex:1;overflow-y:auto;padding:14px 16px}
+  .cart-item{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid #eee}
+  .cart-thumb{width:64px;height:74px;border-radius:6px;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0;text-align:center;padding:4px}
+  .cart-item h4{margin:0 0 4px;font-size:14px;line-height:1.3}
+  .cart-item .sub{font-size:12px;color:var(--muted)}
+  .cart-item .row{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+  .cart-item .p{font-weight:700}
+  .remove-btn{background:none;border:0;color:var(--blue);font-size:13px;padding:2px}
+  .remove-btn:hover{text-decoration:underline;color:var(--red)}
+  .drawer-foot{padding:16px;border-top:1px solid var(--line);background:#f7f8f8}
+  .drawer-foot .tot{display:flex;justify-content:space-between;font-size:16px;margin-bottom:4px}
+  .drawer-foot .save{color:var(--green);font-size:13px;margin-bottom:12px}
+  .checkout-btn{background:var(--yellow);border:1px solid #fcd200;width:100%;border-radius:16px;padding:12px;font-size:15px;font-weight:600}
+  .checkout-btn:hover{background:#f7ca00}
+  .checkout-btn:disabled{opacity:.5;cursor:not-allowed}
+  .digital-note{font-size:12px;color:var(--muted);text-align:center;margin-top:8px;line-height:1.5}
+  .empty-cart{text-align:center;color:var(--muted);padding:40px 10px}
+  .empty-cart div{font-size:44px;margin-bottom:10px}
+
+  /* ---------- modals ---------- */
+  .modal-wrap{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.55)}
+  .modal-wrap.open{display:flex}
+  .modal{background:#fff;border-radius:12px;width:min(640px,100%);max-height:92dvh;overflow-y:auto}
+  .modal-head{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#fff;z-index:2}
+  .modal-head h2{margin:0;font-size:19px}
+  .modal-body{padding:18px 20px}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+  .field input,.field select{width:100%;padding:10px;border:1px solid #888c8c;border-radius:4px;font-size:15px}
+  .field input:focus,.field select:focus{outline:2px solid #007185;border-color:#007185}
+  .field small{color:var(--muted);font-size:12px}
+  .pay-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+  .pay-opt{border:1px solid var(--line);border-radius:8px;padding:12px;cursor:pointer;font-size:14px}
+  .pay-opt.selected{border-color:#007185;box-shadow:0 0 0 2px #c8f3fa;background:#f0fbff}
+  .pay-opt b{display:block;margin-bottom:4px}
+  .pay-opt span{font-size:12px;color:var(--muted)}
+  .mock-note{background:#fff3cd;border:1px solid #e6c860;border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.5;margin-bottom:16px}
+  .order-line{display:flex;justify-content:space-between;font-size:14px;padding:5px 0}
+  .order-line.total{border-top:1px solid var(--line);font-weight:700;font-size:16px;margin-top:6px;padding-top:10px}
+  .place-order{background:var(--yellow);border:1px solid #fcd200;width:100%;border-radius:16px;padding:12px;font-size:15px;font-weight:700;margin-top:14px}
+  .place-order:hover{background:#f7ca00}
+  .error-msg{color:var(--red);font-size:13px;margin-top:8px;display:none}
+  .success-icon{width:64px;height:64px;border-radius:50%;background:var(--green);color:#fff;font-size:32px;display:flex;align-items:center;justify-content:center;margin:6px auto 14px}
+  .download-btn{display:flex;justify-content:space-between;align-items:center;background:#f0f7ff;border:1px solid #bcd8ff;border-radius:8px;padding:12px 14px;margin-bottom:10px;text-decoration:none;color:var(--ink);font-size:14px}
+  .download-btn:hover{background:#e0efff}
+  .download-btn b{color:var(--blue)}
+  .preview-page{background:#fffef8;border:1px solid #ddd6b8;border-radius:4px;padding:28px 24px;position:relative;overflow:hidden;min-height:340px}
+  .preview-page::after{content:"SAMPLE — WATERMARKED PREVIEW";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transform:rotate(-24deg);font-size:20px;font-weight:900;color:rgba(204,12,57,.13);letter-spacing:2px;pointer-events:none;text-align:center}
+  .preview-page h4{margin:0 0 4px}
+  .preview-page .pl{height:10px;background:#e8e4d2;border-radius:5px;margin:12px 0}
+  .preview-page .pl.short{width:55%}
+  .preview-page .formula{background:#eef6ff;border:1px solid #cfe3ff;border-radius:6px;padding:12px;font-family:Consolas,monospace;font-size:14px;margin:14px 0}
+
+  .toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,120px);background:#067d62;color:#fff;padding:13px 20px;border-radius:24px;font-size:14px;z-index:120;transition:transform .3s;box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:92vw;text-align:center}
+  .toast.show{transform:translate(-50%,0)}
+
+  @media(max-width:900px){
+    .layout{grid-template-columns:1fr}
+    .filters{position:static}
+    .deliver,.head-link.account{display:none}
+  }
+  @media(max-width:540px){
+    .search select{display:none}
+    .cover{height:140px}
+    .hero-card{padding:22px 18px}
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-strip">DEMO STOREFRONT — No real payments are taken and downloads are samples only. Read the <b>caveats</b> below before treating this as a real shop.</div>
+
+<header>
+  <div class="header-row">
+    <a class="logo" href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false" aria-label="NoteKart home">
+      <span class="logo-mark">N</span>
+      <span><span class="logo-name">Note<span>Kart</span></span><span class="logo-sub">PADHAI KA SAHI SAUDA</span></span>
+    </a>
+
+    <button class="deliver" onclick="showToast('Demo: delivery city is not really set. Digital PDFs are delivered by email / download link.')" aria-label="Set delivery location">
+      Deliver to<br><b>India</b> <span aria-hidden="true">&#9660;</span>
+    </button>
+
+    <form class="search" id="searchForm" role="search">
+      <select id="searchCat" aria-label="Search category">
+        <option value="All">All</option><option>Class 1-5</option><option>Class 6-8</option>
+        <option>Class 9-10</option><option>Class 11-12</option><option>College</option><option>Competitive</option>
+      </select>
+      <input id="searchInput" type="search" placeholder="Search notes, chapters, subjects..." aria-label="Search notes">
+      <button type="submit" aria-label="Search">&#128270;</button>
+    </form>
+
+    <button class="head-link account" onclick="showToast('Demo account: sign-in is not implemented. Add real auth (email / OTP) before launch.')">
+      Hello, Student<br><b>Account &amp; Lists</b>
+    </button>
+    <button class="head-link" onclick="document.getElementById('ordersAnchor').scrollIntoView({behavior:'smooth'})">
+      Returns<br><b>&amp; Orders</b>
+    </button>
+    <button class="cart-btn" id="cartOpenBtn" aria-label="Open cart">
+      <span class="cart-count" id="cartCount">0</span><span aria-hidden="true">&#128722;</span>
+      <span class="cart-label">Cart</span>
+    </button>
+  </div>
+  <nav class="subnav" id="subnav" aria-label="Categories">
+    <button data-cat="All" class="active">&#9776; All Categories</button>
+    <button data-cat="Class 1-5">Class 1-5</button>
+    <button data-cat="Class 6-8">Class 6-8</button>
+    <button data-cat="Class 9-10">Class 9-10</button>
+    <button data-cat="Class 11-12">Class 11-12</button>
+    <button data-cat="College">College / Degree</button>
+    <button data-cat="Competitive">JEE · NEET · UPSC · SSC</button>
+    <button class="deal-link" id="dealsBtn">Deals of the Day &#9889;</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-card">
+    <div>
+      <h1>PDF Notes for Every Class.<br>Instant Download, No Shipping.</h1>
+      <p>Class 1 to graduation, JEE / NEET to UPSC — chapter-wise, exam-ready notes at student prices. Preview a sample page before you pay.</p>
+      <button class="hero-cta" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Shop Notes &#8594;</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><b id="statProducts">24</b><span>Note packs</span></div>
+      <div class="stat"><b>10k+</b><span>Pages (claimed*)</span></div>
+      <div class="stat"><b>4.4&#9733;</b><span>Avg. rating*</span></div>
+      <div class="stat"><b>60% OFF</b><span>Launch deals*</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="caveat-banner">
+  <details class="caveat-banner-inner" open>
+    <summary>READ FIRST — Caveats about selling notes PDFs (tap to collapse)</summary>
+    <ul>
+      <li><b>This is a demo front-end only.</b> No real money moves, no real account system, and the "downloads" after checkout are generated <b>sample text files</b>, not the actual notes.</li>
+      <li><b>Not affiliated with Amazon or Flipkart.</b> The layout is merely inspired by them. You cannot simply list PDFs like physical products on Amazon/Flipkart — digital goods are restricted there; you'd need a seller account, category approval, and their marketplace fees, or (usually better) your own store with a payment gateway.</li>
+      <li><b>Copyright is on you.</b> Only sell notes <b>you wrote or have rights to</b>. Reselling NCERT/ICSE textbook scans, publisher material, or coaching-institute notes can get content taken down and the seller banned — or worse, a legal notice. Rewrite in your own words and cite sources.</li>
+      <li><b>"Instant delivery" needs a backend:</b> secure file storage, expiring signed download links, per-buyer watermarks, and GST invoicing. A static page like this cannot do any of that safely.</li>
+      <li><b>No COD, no shipping, limited refunds:</b> digital goods can't be "returned". State a clear refund policy (e.g. refund only if the file is corrupt / wrong edition) before charging anyone.</li>
+      <li><b>No result guarantees.</b> Avoid promising marks/ranks. Ratings, review counts and "10,000+ students" shown here are sample data — replace them with real numbers only.</li>
+    </ul>
+  </details>
+</div>
+
+<div class="layout" id="shop">
+  <!-- ---------- filters ---------- -->
+  <aside class="filters" aria-label="Filters">
+    <h3>Filters</h3>
+
+    <h4>Class / Level</h4>
+    <div id="classFilters">
+      <label><input type="radio" name="cls" value="All" checked> All classes</label>
+      <label><input type="radio" name="cls" value="Class 1-5"> Class 1-5</label>
+      <label><input type="radio" name="cls" value="Class 6-8"> Class 6-8</label>
+      <label><input type="radio" name="cls" value="Class 9-10"> Class 9-10</label>
+      <label><input type="radio" name="cls" value="Class 11-12"> Class 11-12</label>
+      <label><input type="radio" name="cls" value="College"> College</label>
+      <label><input type="radio" name="cls" value="Competitive"> Competitive</label>
+    </div>
+
+    <h4>Board / Exam</h4>
+    <select id="boardFilter" aria-label="Board or exam">
+      <option value="All">All boards</option><option>CBSE</option><option>ICSE</option>
+      <option>State Board</option><option>University</option><option>JEE</option><option>NEET</option><option>UPSC / Govt</option>
+    </select>
+
+    <h4>Subject</h4>
+    <select id="subjectFilter" aria-label="Subject">
+      <option value="All">All subjects</option>
+    </select>
+
+    <h4>Price (&#8377;)</h4>
+    <div class="price-row">
+      <input type="number" id="minPrice" placeholder="Min" min="0" aria-label="Minimum price">
+      <span>to</span>
+      <input type="number" id="maxPrice" placeholder="Max" min="0" aria-label="Maximum price">
+    </div>
+
+    <h4>Rating</h4>
+    <label><input type="checkbox" id="ratingFilter"> 4&#9733; &amp; above only</label>
+    <label><input type="checkbox" id="dealFilter"> 50% discount or more</label>
+
+    <button class="clear-btn" id="clearFilters">Clear all filters</button>
+
+    <div class="caveat-mini"><b>Caveat:</b> prices here exclude GST. A real seller must decide MRP inclusive-of-tax labelling, invoicing and payment-gateway charges (typically ~2%).</div>
+  </aside>
+
+  <!-- ---------- results ---------- -->
+  <main>
+    <div class="toolbar">
+      <div class="result-count" id="resultCount"></div>
+      <div class="sort-box">
+        <label for="sortSelect">Sort by:</label>
+        <select id="sortSelect">
+          <option value="featured">Featured</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="rating">Avg. Customer Review</option>
+          <option value="discount">Discount</option>
+          <option value="pages">Most Pages</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid" id="productGrid"></div>
+    <div class="empty" id="emptyState" style="display:none">
+      <h3>No notes match those filters</h3>
+      <p>Try a different class, board or keyword — or clear the filters.</p>
+      <button class="clear-btn" style="width:auto;padding:8px 20px" onclick="clearAllFilters()">Clear filters</button>
+    </div>
+  </main>
+</div>
+
+<!-- ---------- how it works ---------- -->
+<section class="section">
+  <div class="section-head"><h2>How it works</h2><div class="rule"></div></div>
+  <div class="how-grid">
+    <div class="how-card"><div class="num">1</div><h3>Preview before you pay</h3><p>Open the sample pages for any pack. In a real store, previews should also be watermarked so a full chapter can't be copied for free.</p></div>
+    <div class="how-card"><div class="num">2</div><h3>Pay securely</h3><p>UPI, cards and net-banking via a payment gateway like Razorpay / PayU / Stripe. Never collect card details on your own site.</p></div>
+    <div class="how-card"><div class="num">3</div><h3>Download instantly</h3><p>You'd receive a private, expiring download link by email. Links should expire (e.g. 7 days / 3 downloads) — otherwise one buyer can resell your PDF to everyone.</p></div>
+  </div>
+</section>
+
+<!-- ---------- caveats ---------- -->
+<section class="section" id="ordersAnchor">
+  <div class="section-head"><h2>Caveats &amp; fine print</h2><div class="rule"></div></div>
+  <div class="caveat-grid">
+    <div class="caveat-card">
+      <h3>* Sample data</h3>
+      <p>Product names, prices, ratings, review counts, "students bought" numbers and discounts on this page are <b>demo/sample values</b> to show the layout. Replace them with real data — publishing fake reviews is misleading and can violate advertising rules.</p>
+    </div>
+    <div class="caveat-card">
+      <h3>Not Amazon / Flipkart</h3>
+      <p>This site is <b>not affiliated with Amazon, Flipkart, CBSE, ICSE, NCERT or any board</b>. Listing downloadable PDFs on Amazon/Flipkart usually isn't permitted like physical books are; check each marketplace's digital-goods and seller policies, fees and tax requirements before assuming you can sell there.</p>
+    </div>
+    <div class="caveat-card warn">
+      <h3>Copyright &amp; plagiarism</h3>
+      <p>Only sell original notes you authored (or licensed). Don't scan textbooks, guidebooks or coaching material. Even "my own summary" can infringe if it copies structure/text closely — paraphrase, add your own examples, and credit sources.</p>
+    </div>
+    <div class="caveat-card warn">
+      <h3>Piracy can't be fully prevented</h3>
+      <p>Per-buyer PDF watermarks, expiring links and making buyers agree to a licence help — but screenshots and sharing will still happen. Price for that reality and consider bundles/subscriptions instead of a single cheap PDF.</p>
+    </div>
+    <div class="caveat-card warn">
+      <h3>Payments, GST &amp; refunds</h3>
+      <p>Use a registered payment gateway, issue GST invoices where applicable, and publish a refund policy. Digital goods generally aren't returnable after download; promise refunds only for wrong/corrupt files or failed delivery.</p>
+    </div>
+    <div class="caveat-card warn">
+      <h3>Accuracy &amp; exams change</h3>
+      <p>Syllabus and exam patterns change every year. Date-stamp every pack ("Based on 2025-26 syllabus"), update it, and note that notes are a study aid — not a guarantee of marks, ranks or selection.</p>
+    </div>
+    <div class="caveat-card">
+      <h3>Privacy</h3>
+      <p>If you add accounts, you're storing names, emails and purchase history — that needs a privacy policy, secure storage and not selling user data. This demo stores only your cart in your own browser.</p>
+    </div>
+    <div class="caveat-card">
+      <h3>Try before you charge</h3>
+      <p>Suggested next steps: 3-5 free sample packs, collect feedback/feedback forms, validate demand, then add real payments, file hosting and order emails. Selling first and writing notes later leads to refund anger.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <button class="foot-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top</button>
+  <div class="foot-grid">
+    <div><h4>About NoteKart (demo)</h4><p style="margin:0;line-height:1.7">A sample storefront layout inspired by Amazon / Flipkart, for learning and prototyping a notes-PDF business. No orders are fulfilled.</p></div>
+    <div><h4>Shop</h4><a href="#shop">Class 1-5 notes</a><a href="#shop">Class 6-8 notes</a><a href="#shop">Class 9-10 notes</a><a href="#shop">Class 11-12 notes</a><a href="#shop">Competitive exams</a></div>
+    <div><h4>Help</h4><a href="#ordersAnchor">Returns &amp; Orders (caveats)</a><a href="#" onclick="showToast('Demo: help pages are not implemented yet.');return false">How downloads work</a><a href="#" onclick="showToast('Demo only — no real support exists for this sample site.');return false">Contact us</a></div>
+    <div><h4>Legal caveats</h4><a href="#ordersAnchor">Copyright policy</a><a href="#ordersAnchor">Refund policy</a><a href="#ordersAnchor">Privacy policy</a><a href="#ordersAnchor">Terms of use</a></div>
+  </div>
+  <div class="foot-legal">NoteKart Demo &middot; Not affiliated with Amazon, Flipkart, CBSE, ICSE or NCERT &middot; Sample prices/ratings are illustrative (marked *) &middot; Downloads on this demo are generated sample files, not real study material.</div>
+</footer>
+
+<!-- ---------- cart drawer ---------- -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="cartDrawer" aria-label="Shopping cart">
+  <div class="drawer-head"><h2>Shopping Cart</h2><button class="icon-btn" id="cartCloseBtn" aria-label="Close cart">&#10005;</button></div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot">
+    <div class="tot"><span>Subtotal</span><b id="cartSubtotal">&#8377;0</b></div>
+    <div class="save" id="cartSavings"></div>
+    <button class="checkout-btn" id="checkoutBtn" disabled>Proceed to Buy</button>
+    <p class="digital-note">Digital goods: delivered by download link after payment (demo).<br>No shipping charges. GST handling is out of scope for this demo.</p>
+  </div>
+</aside>
+
+<!-- ---------- preview modal ---------- -->
+<div class="modal-wrap" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+  <div class="modal">
+    <div class="modal-head"><h2 id="previewTitle">Preview</h2><button class="icon-btn" data-close="previewModal" aria-label="Close preview">&#10005;</button></div>
+    <div class="modal-body" id="previewBody"></div>
+  </div>
+</div>
+
+<!-- ---------- checkout modal ---------- -->
+<div class="modal-wrap" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+  <div class="modal">
+    <div class="modal-head"><h2 id="checkoutTitle">Checkout (Demo)</h2><button class="icon-btn" data-close="checkoutModal" aria-label="Close checkout">&#10005;</button></div>
+    <div class="modal-body">
+      <div id="checkoutFormWrap">
+        <div class="mock-note"><b>Mock payment:</b> nothing is charged and no card/UPI data leaves this page. In production, payments must go through a gateway (Razorpay / PayU / Stripe) with PCI compliance — never type real card numbers into a form like this.</div>
+        <form id="checkoutForm" novalidate>
+          <div class="field"><label for="coName">Full name</label><input id="coName" type="text" placeholder="e.g. Aarav Sharma" autocomplete="name"></div>
+          <div class="field"><label for="coEmail">Email for delivery</label><input id="coEmail" type="email" placeholder="you@example.com" autocomplete="email"><small>Your (real) download links would be sent here.</small></div>
+          <div class="field"><label>Payment method (mock)</label>
+            <div class="pay-options" id="payOptions">
+              <div class="pay-opt selected" data-pay="UPI"><b>UPI</b><span>GPay / PhonePe / Paytm</span></div>
+              <div class="pay-opt" data-pay="Card"><b>Card</b><span>Credit / Debit (mock)</span></div>
+              <div class="pay-opt" data-pay="NetBanking"><b>Net Banking</b><span>All major banks (mock)</span></div>
+            </div>
+          </div>
+          <div id="orderSummary"></div>
+          <p class="error-msg" id="checkoutError"></p>
+          <button type="submit" class="place-order" id="placeOrderBtn">Place Order (Demo)</button>
+          <p class="digital-note">By placing a demo order you agree nothing real is being sold. Real stores need Terms, a refund policy and (in India) GST invoicing.</p>
+        </form>
+      </div>
+      <div id="orderSuccess" style="display:none;text-align:center">
+        <div class="success-icon">&#10003;</div>
+        <h3 style="margin:0 0 6px">Order placed (demo)!</h3>
+        <p id="successText" style="color:var(--muted);font-size:14px;line-height:1.6"></p>
+        <div id="downloadList" style="text-align:left;margin-top:16px"></div>
+        <p class="digital-note">These are generated SAMPLE files for this demo — not the real notes. A production store would email private, expiring links to watermarked PDFs.</p>
+        <button class="place-order" data-close="checkoutModal">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ================= DATA (sample / demo) ================= */
+const PRODUCTS = [
+  {id:1, title:"Mathematics Complete Notes — Class 10 (CBSE) Chapter-wise formulae + practice", cls:"Class 9-10", board:"CBSE", subject:"Mathematics", pages:186, price:149, mrp:399, rating:4.6, reviews:2314, seller:"TopperNotes Co.", badge:"Bestseller", color:"c1", code:"MATHS", lang:"English"},
+  {id:2, title:"Science (Physics + Chemistry + Biology) Class 9 — NCERT-based handwritten-style notes", cls:"Class 9-10", board:"CBSE", subject:"Science", pages:240, price:199, mrp:499, rating:4.5, reviews:1876, seller:"StudyNest", badge:"", color:"c2", code:"SCIENCE", lang:"English"},
+  {id:3, title:"English Literature & Grammar — Class 10 Board Exam Pack with sample answers", cls:"Class 9-10", board:"CBSE", subject:"English", pages:132, price:99, mrp:249, rating:4.3, reviews:940, seller:"NoteKart Originals", badge:"", color:"c4", code:"ENGLISH", lang:"English"},
+  {id:4, title:"Social Science — History, Geography, Civics & Economics Class 10 in one PDF", cls:"Class 9-10", board:"CBSE", subject:"Social Science", pages:210, price:129, mrp:349, rating:4.4, reviews:1204, seller:"StudyNest", badge:"New", color:"c3", code:"SST", lang:"English"},
+  {id:5, title:"Physics Class 12 — Electrostatics to Semiconductors, derivations + previous-year Qs", cls:"Class 11-12", board:"CBSE", subject:"Physics", pages:320, price:299, mrp:799, rating:4.7, reviews:3120, seller:"TopperNotes Co.", badge:"Bestseller", color:"c1", code:"PHYSICS", lang:"English"},
+  {id:6, title:"Chemistry Class 12 — Organic mechanisms, inorganic tables & numericals", cls:"Class 11-12", board:"CBSE", subject:"Chemistry", pages:298, price:299, mrp:799, rating:4.6, reviews:2754, seller:"ChemClasses", badge:"", color:"c5", code:"CHEM", lang:"English"},
+  {id:7, title:"Biology Class 12 — Diagrams, mnemonics & NCERT line-by-line notes for Boards + NEET", cls:"Class 11-12", board:"CBSE", subject:"Biology", pages:275, price:249, mrp:599, rating:4.5, reviews:1980, seller:"BioBytes", badge:"", color:"c6", code:"BIO", lang:"English + Hindi"},
+  {id:8, title:"Maths Class 12 — Calculus, Matrices, Probability with solved board patterns", cls:"Class 11-12", board:"CBSE", subject:"Mathematics", pages:260, price:249, mrp:699, rating:4.4, reviews:1543, seller:"TopperNotes Co.", badge:"", color:"c7", code:"MATHS", lang:"English"},
+  {id:9, title:"Accountancy + Business Studies — Class 12 Commerce complete pack", cls:"Class 11-12", board:"CBSE", subject:"Accountancy", pages:310, price:279, mrp:649, rating:4.3, reviews:861, seller:"CommerceWallah", badge:"New", color:"c8", code:"ACCOUNTS", lang:"English"},
+  {id:10,title:"Class 8 Science + Maths mid-term revision notes (colour diagrams)", cls:"Class 6-8", board:"CBSE", subject:"Science", pages:118, price:79, mrp:199, rating:4.2, reviews:642, seller:"StudyNest", badge:"", color:"c2", code:"SCIENCE", lang:"English"},
+  {id:11,title:"Class 7 English & Hindi Vyakaran notes with worksheets", cls:"Class 6-8", board:"ICSE", subject:"English", pages:96, price:69, mrp:179, rating:4.1, reviews:388, seller:"NoteKart Originals", badge:"", color:"c4", code:"ENGLISH", lang:"English + Hindi"},
+  {id:12,title:"Class 6 Maths — Fractions to Geometry, step-by-step with pictures", cls:"Class 6-8", board:"State Board", subject:"Mathematics", pages:88, price:59, mrp:149, rating:4.3, reviews:517, seller:"LittleLearners", badge:"", color:"c7", code:"MATHS", lang:"English"},
+  {id:13,title:"Class 5 All Subjects — EVS, English, Hindi, Maths revision pack", cls:"Class 1-5", board:"CBSE", subject:"General", pages:140, price:89, mrp:229, rating:4.4, reviews:703, seller:"LittleLearners", badge:"Bestseller", color:"c3", code:"CLASS 5", lang:"English + Hindi"},
+  {id:14,title:"Class 3-4 Phonics, tables & handwriting practice PDF bundle", cls:"Class 1-5", board:"ICSE", subject:"English", pages:64, price:49, mrp:129, rating:4.2, reviews:295, seller:"LittleLearners", badge:"New", color:"c8", code:"PHONICS", lang:"English"},
+  {id:15,title:"ICSE Class 10 Physics + Chemistry concise board notes", cls:"Class 9-10", board:"ICSE", subject:"Physics", pages:225, price:179, mrp:449, rating:4.4, reviews:1098, seller:"ChemClasses", badge:"", color:"c1", code:"ICSE SCI", lang:"English"},
+  {id:16,title:"State Board Class 10 Science & Maths (Maharashtra pattern) — Marathi + English", cls:"Class 9-10", board:"State Board", subject:"Science", pages:205, price:119, mrp:299, rating:4.3, reviews:874, seller:"StudyNest", badge:"", color:"c6", code:"SCIENCE", lang:"Marathi + English"},
+  {id:17,title:"JEE Main + Advanced Physics & Maths formula sheets with chapter tests", cls:"Competitive", board:"JEE", subject:"Physics", pages:410, price:399, mrp:1299, rating:4.7, reviews:4210, seller:"RankUp Institute Notes*", badge:"Bestseller", color:"c5", code:"JEE", lang:"English"},
+  {id:18,title:"NEET Biology NCERT-based notes — 11th + 12th, diagram-heavy", cls:"Competitive", board:"NEET", subject:"Biology", pages:380, price:349, mrp:999, rating:4.6, reviews:3865, seller:"BioBytes", badge:"", color:"c6", code:"NEET BIO", lang:"English"},
+  {id:19,title:"UPSC Prelims GS — Polity, History, Geography foundation notes (Part 1)", cls:"Competitive", board:"UPSC / Govt", subject:"General", pages:520, price:499, mrp:1499, rating:4.5, reviews:2987, seller:"CivilsPrep*", badge:"", color:"c4", code:"UPSC", lang:"English + Hindi"},
+  {id:20,title:"SSC / Banking reasoning & quant shortcut notes with mock patterns", cls:"Competitive", board:"UPSC / Govt", subject:"Mathematics", pages:230, price:149, mrp:399, rating:4.2, reviews:1730, seller:"ExamKart", badge:"New", color:"c3", code:"SSC", lang:"Hindi + English"},
+  {id:21,title:"B.Sc / B.Tech Engineering Mathematics — Semester 1-2 complete", cls:"College", board:"University", subject:"Mathematics", pages:340, price:179, mrp:499, rating:4.4, reviews:1312, seller:"EnggNotes", badge:"", color:"c7", code:"ENG MATHS", lang:"English"},
+  {id:22,title:"B.Com Accountancy & Economics — sem-wise notes + university PYQs", cls:"College", board:"University", subject:"Accountancy", pages:290, price:159, mrp:449, rating:4.3, reviews:986, seller:"CommerceWallah", badge:"", color:"c8", code:"B.COM", lang:"English"},
+  {id:23,title:"Class 11 Computer Science (Python) — notes, programs & viva questions", cls:"Class 11-12", board:"CBSE", subject:"Computer Science", pages:175, price:139, mrp:349, rating:4.5, reviews:1105, seller:"CodePatshala", badge:"", color:"c2", code:"COMP SCI", lang:"English"},
+  {id:24,title:"Class 12 History + Political Science — board answers & maps pack", cls:"Class 11-12", board:"CBSE", subject:"Social Science", pages:195, price:119, mrp:299, rating:4.3, reviews:654, seller:"NoteKart Originals", badge:"New", color:"c3", code:"HUMANITIES", lang:"English"},
+];
+/* Seller names marked * are sample names. In production only use sellers whose
+   content you actually have rights to sell — see caveats section. */
+
+const inr = n => "\u20B9" + Number(n).toLocaleString("en-IN");
+const discount = p => Math.round((1 - p.price / p.mrp) * 100);
+const $ = id => document.getElementById(id);
+
+/* ================= STATE ================= */
+let state = { cat:"All", board:"All", subject:"All", min:null, max:null, rating4:false, deals:false, sort:"featured", query:"" };
+let cart = {};        // id -> 1 (digital good, qty always 1)
+let wishlist = new Set();
+let selectedPay = "UPI";
+try {
+  cart = JSON.parse(localStorage.getItem("nk_cart") || "{}");
+  wishlist = new Set(JSON.parse(localStorage.getItem("nk_wish") || "[]"));
+} catch(e){ /* storage unavailable (e.g. some file:// setups) — cart just won't persist */ }
+function saveState(){
+  try{ localStorage.setItem("nk_cart", JSON.stringify(cart)); localStorage.setItem("nk_wish", JSON.stringify([...wishlist])); }catch(e){}
+}
+
+/* ================= FILTERING + RENDER ================= */
+function filteredProducts(){
+  let list = PRODUCTS.filter(p => {
+    if(state.cat !== "All" && p.cls !== state.cat) return false;
+    if(state.board !== "All" && p.board !== state.board) return false;
+    if(state.subject !== "All" && p.subject !== state.subject) return false;
+    if(state.min !== null && p.price < state.min) return false;
+    if(state.max !== null && p.price > state.max) return false;
+    if(state.rating4 && p.rating < 4) return false;
+    if(state.deals && discount(p) < 50) return false;
+    if(state.query){
+      const q = state.query.toLowerCase();
+      const hay = (p.title+" "+p.subject+" "+p.board+" "+p.cls+" "+p.code).toLowerCase();
+      if(!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  switch(state.sort){
+    case "price-low":  list.sort((a,b)=>a.price-b.price); break;
+    case "price-high": list.sort((a,b)=>b.price-a.price); break;
+    case "rating":     list.sort((a,b)=>b.rating-a.rating); break;
+    case "discount":   list.sort((a,b)=>discount(b)-discount(a)); break;
+    case "pages":      list.sort((a,b)=>b.pages-a.pages); break;
+  }
+  return list;
+}
+
+function renderProducts(){
+  const list = filteredProducts();
+  const grid = $("productGrid");
+  $("resultCount").innerHTML = list.length
+    ? "<b>"+list.length+"</b> results for <b>\""+(state.query || (state.cat==="All"?"All Notes":state.cat))+"\"</b> <span style='color:#949494'>(demo catalogue)</span>"
+    : "";
+  $("emptyState").style.display = list.length ? "none" : "block";
+  grid.innerHTML = list.map(p => {
+    const off = discount(p);
+    const badgeHtml = p.badge ? `<span class="badge ${p.badge==="Bestseller"?"best":p.badge==="New"?"new":""}">${p.badge}</span>` : "";
+    const badge2 = off >= 50 ? `<span class="badge" style="top:${p.badge?34:10}px;background:#067d62">-${off}%</span>` : "";
+    const inCart = !!cart[p.id];
+    return `
+    <article class="product">
+      <div class="cover ${p.color}">
+        ${badgeHtml}${badge2}
+        <button class="wish ${wishlist.has(p.id)?"active":""}" data-wish="${p.id}" aria-label="Add ${p.title} to wishlist" title="Wishlist (demo)">${wishlist.has(p.id)?"&hearts;":"&#9825;"}</button>
+        <div><div class="code">${p.code}</div><div class="cover-sub">${p.cls} &middot; ${p.board}</div></div>
+        <div class="cover-lines"></div>
+      </div>
+      <div class="product-body">
+        <div class="meta">${p.subject} &middot; ${p.lang}</div>
+        <h3>${p.title}</h3>
+        <div class="seller">Sold by <a href="#" onclick="showToast('Demo seller page: seller profiles, KYC and ratings are not implemented.');return false">${p.seller}</a></div>
+        <div class="rating"><span class="stars">${p.rating} &#9733;</span><a href="#" onclick="showToast('Demo reviews: review counts are sample data. Real reviews need verified purchases.');return false">${p.reviews.toLocaleString("en-IN")} ratings</a></div>
+        <div class="page-info">${p.pages} pages &middot; PDF &middot; Watermarked preview available</div>
+        <div class="price-row2"><span class="price"><small>&#8377;</small>${p.price.toLocaleString("en-IN")}</span><span class="mrp">M.R.P.: ${inr(p.mrp)}</span><span class="off">(${off}% off)</span></div>
+        <div class="delivery"><b>Instant download</b> after payment &middot; No shipping</div>
+        <div class="product-actions">
+          <button class="btn-preview" data-preview="${p.id}">Preview sample pages</button>
+          <button class="btn-cart ${inCart?"in-cart":""}" data-cart="${p.id}">${inCart?"&#10003; In Cart":"Add to Cart"}</button>
+          <button class="btn-buy" data-buy="${p.id}">Buy Now</button>
+        </div>
+      </div>
+    </article>`;
+  }).join("");
+
+  grid.querySelectorAll("[data-cart]").forEach(b => b.addEventListener("click", () => toggleCart(+b.dataset.cart)));
+  grid.querySelectorAll("[data-buy]").forEach(b => b.addEventListener("click", () => { cart[+b.dataset.buy]=1; saveState(); updateCartUI(); openCheckout(); }));
+  grid.querySelectorAll("[data-preview]").forEach(b => b.addEventListener("click", () => openPreview(+b.dataset.preview)));
+  grid.querySelectorAll("[data-wish]").forEach(b => b.addEventListener("click", () => toggleWish(+b.dataset.wish)));
+}
+
+/* ================= CART ================= */
+function cartItems(){ return Object.keys(cart).map(id => PRODUCTS.find(p=>p.id===+id)).filter(Boolean); }
+function cartTotals(){
+  const items = cartItems();
+  const subtotal = items.reduce((s,p)=>s+p.price,0);
+  const mrpTotal = items.reduce((s,p)=>s+p.mrp,0);
+  return { items, subtotal, mrpTotal, savings: mrpTotal-subtotal };
+}
+function toggleCart(id){
+  if(cart[id]){ delete cart[id]; showToast("Removed from cart."); }
+  else { cart[id]=1; const p=PRODUCTS.find(x=>x.id===id); showToast("Added to cart: "+p.code+" "+p.cls); }
+  saveState(); updateCartUI(); renderProducts();
+}
+function toggleWish(id){
+  if(wishlist.has(id)){ wishlist.delete(id); showToast("Removed from wishlist."); }
+  else { wishlist.add(id); showToast("Saved to wishlist (demo — no account needed)."); }
+  saveState(); renderProducts();
+}
+function updateCartUI(){
+  const {items, subtotal, savings} = cartTotals();
+  $("cartCount").textContent = items.length;
+  $("checkoutBtn").disabled = items.length===0;
+  $("cartSubtotal").innerHTML = inr(subtotal);
+  $("cartSavings").textContent = items.length ? "Savings (vs M.R.P.): "+inr(savings)+"  •  GST extra in a real invoice" : "";
+  $("cartBody").innerHTML = items.length ? items.map(p=>`
+    <div class="cart-item">
+      <div class="cart-thumb ${p.color}">${p.code}</div>
+      <div style="flex:1">
+        <h4>${p.title}</h4>
+        <div class="sub">${p.cls} &middot; ${p.board} &middot; ${p.pages} pages &middot; PDF</div>
+        <div class="row"><span class="p">${inr(p.price)} <span class="mrp">${inr(p.mrp)}</span></span>
+        <button class="remove-btn" data-remove="${p.id}">Remove</button></div>
+      </div>
+    </div>`).join("")
+    + `<p class="digital-note" style="text-align:left;margin-top:12px">Note: digital PDFs are licensed per buyer — quantity is always 1. You can't gift-wrap a download link here (in production, add a "gift this pack" option).</p>`
+  : `<div class="empty-cart"><div>&#128722;</div><b>Your NoteKart Cart is empty (demo)</b><p>Good deals are waiting in today's offers.</p></div>`;
+  $("cartBody").querySelectorAll("[data-remove]").forEach(b=>b.addEventListener("click",()=>{ delete cart[+b.dataset.remove]; saveState(); updateCartUI(); renderProducts(); }));
+}
+function openCart(){ $("cartDrawer").classList.add("open"); $("overlay").classList.add("open"); }
+function closeCart(){ $("cartDrawer").classList.remove("open"); $("overlay").classList.remove("open"); }
+
+/* ================= PREVIEW ================= */
+function openPreview(id){
+  const p = PRODUCTS.find(x=>x.id===id); if(!p) return;
+  $("previewTitle").textContent = "Preview — " + p.code + " ("+p.cls+")";
+  $("previewBody").innerHTML = `
+    <div class="preview-page">
+      <h4>${p.title}</h4>
+      <div style="font-size:12px;color:#888">${p.subject} &middot; ${p.board} &middot; Sample page 1 of ${p.pages} &middot; Demo preview</div>
+      <div class="pl"></div><div class="pl"></div><div class="pl short"></div>
+      <div class="formula">Key idea (sample): revise the chapter summary, labelled diagrams &amp; 5 previous-year questions before the full notes.</div>
+      <div class="pl"></div><div class="pl"></div><div class="pl"></div><div class="pl short"></div>
+      <p style="font-size:12px;color:#999;margin-top:18px">Full PDF has ${p.pages} pages with diagrams, tables and practice questions. This preview is illustrative placeholder content for the demo layout — replace it with real sample pages (watermarked) in production.</p>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+      <button class="btn-cart" style="flex:1" data-prev-cart="${p.id}">${cart[p.id]?"&#10003; In Cart":"Add to Cart"}</button>
+      <button class="btn-buy" style="flex:1" data-prev-buy="${p.id}">Buy Now — ${inr(p.price)}</button>
+    </div>`;
+  openModal("previewModal");
+  $("previewBody").querySelector("[data-prev-cart]").addEventListener("click",()=>{ toggleCart(p.id); closeModal("previewModal"); });
+  $("previewBody").querySelector("[data-prev-buy]").addEventListener("click",()=>{ closeModal("previewModal"); cart[p.id]=1; saveState(); updateCartUI(); openCheckout(); });
+}
+
+/* ================= CHECKOUT (mock) ================= */
+function openCheckout(){
+  const {items, subtotal, savings} = cartTotals();
+  if(!items.length){ showToast("Your cart is empty — add a note pack first."); return; }
+  closeCart();
+  $("checkoutFormWrap").style.display = "block";
+  $("orderSuccess").style.display = "none";
+  $("checkoutError").style.display = "none";
+  $("orderSummary").innerHTML =
+    items.map(p=>`<div class="order-line"><span>${p.code} — ${p.cls} (${p.pages} pp.)</span><b>${inr(p.price)}</b></div>`).join("")
+    + `<div class="order-line"><span style="color:#067d62">You save vs M.R.P.</span><span style="color:#067d62">− ${inr(savings)}</span></div>
+       <div class="order-line"><span>Delivery</span><span>Instant download — ${inr(0)}</span></div>
+       <div class="order-line total"><span>Order Total (demo, excl. GST)</span><span>${inr(subtotal)}</span></div>`;
+  openModal("checkoutModal");
+}
+function sampleFileContent(p, orderId){
+  return "NoteKart DEMO SAMPLE DOWNLOAD\n==============================\nOrder: "+orderId+"\nProduct: "+p.title+"\nClass: "+p.cls+" | Board: "+p.board+" | Subject: "+p.subject+"\nPages (claimed): "+p.pages+"\n\nIMPORTANT CAVEAT:\nThis is a generated SAMPLE text file created by the demo storefront.\nIt is NOT the real notes PDF. In production, buyers would receive a\nprivate, expiring, watermarked PDF link tied to their purchase.\n\nSample study tip: summarise each chapter in your own words, draw the\nlabelled diagrams yourself, and solve previous-year questions timed.\n";
+}
+$("checkoutForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = $("coName").value.trim(), email = $("coEmail").value.trim();
+  const err = $("checkoutError");
+  if(name.length < 2){ err.textContent = "Please enter your name (demo validation)."; err.style.display="block"; return; }
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ err.textContent = "Please enter a valid email — in a real store your download links would go here."; err.style.display="block"; return; }
+  const {items, subtotal} = cartTotals();
+  const orderId = "NK" + Math.floor(100000 + Math.random()*900000);
+  $("checkoutFormWrap").style.display = "none";
+  $("orderSuccess").style.display = "block";
+  $("successText").innerHTML = "Thanks, <b>"+name.replace(/</g,"&lt;")+"</b>! Order <b>"+orderId+"</b> ("+inr(subtotal)+" via mock "+selectedPay+") is a <b>demo order</b> — no payment was taken.<br>Sample files below replace the real instant-download step.";
+  $("downloadList").innerHTML = items.map(p=>{
+    const blob = new Blob([sampleFileContent(p, orderId)], {type:"text/plain"});
+    const url = URL.createObjectURL(blob);
+    return `<a class="download-btn" href="${url}" download="${p.code.replace(/\s+/g,"_")}_${p.cls.replace(/[^A-Za-z0-9]/g,"")}_SAMPLE.txt"><span>${p.code} — ${p.cls} <span style="color:#888">(sample .txt)</span></span><b>Download &#8595;</b></a>`;
+  }).join("");
+  cart = {}; saveState(); updateCartUI(); renderProducts();
+});
+
+/* ================= MODALS / TOAST ================= */
+function openModal(id){ $(id).classList.add("open"); }
+function closeModal(id){ $(id).classList.remove("open"); }
+document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>closeModal(b.dataset.close)));
+document.querySelectorAll(".modal-wrap").forEach(w=>w.addEventListener("click",e=>{ if(e.target===w) w.classList.remove("open"); }));
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ document.querySelectorAll(".modal-wrap.open").forEach(m=>m.classList.remove("open")); closeCart(); }});
+let toastTimer;
+function showToast(msg){
+  const t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove("show"), 3200);
+}
+
+/* ================= WIRING ================= */
+function setCategory(cat){
+  state.cat = cat;
+  document.querySelectorAll('#subnav button[data-cat]').forEach(b=>b.classList.toggle("active", b.dataset.cat===cat));
+  document.querySelectorAll('input[name="cls"]').forEach(r=>{ r.checked = (r.value===cat); });
+  $("searchCat").value = ["Class 1-5","Class 6-8","Class 9-10","Class 11-12","College","Competitive"].includes(cat) ? cat : "All";
+  renderProducts();
+}
+document.querySelectorAll("#subnav button[data-cat]").forEach(b=>b.addEventListener("click",()=>{ state.deals=false; $("dealFilter").checked=false; setCategory(b.dataset.cat); }));
+$("dealsBtn").addEventListener("click",()=>{ state.deals=true; $("dealFilter").checked=true; state.cat="All"; document.querySelectorAll('#subnav button[data-cat]').forEach(b=>b.classList.toggle("active",b.dataset.cat==="All")); document.querySelectorAll('input[name="cls"]').forEach(r=>r.checked=(r.value==="All")); renderProducts(); $("shop").scrollIntoView({behavior:"smooth"}); showToast("Showing Deals of the Day (50%+ off, demo data)."); });
+
+$("searchForm").addEventListener("submit", e=>{
+  e.preventDefault();
+  state.query = $("searchInput").value.trim();
+  const c = $("searchCat").value;
+  if(c!=="All") setCategory(c); else renderProducts();
+  $("shop").scrollIntoView({behavior:"smooth"});
+});
+$("searchInput").addEventListener("input", ()=>{ state.query = $("searchInput").value.trim(); renderProducts(); });
+
+document.querySelectorAll('input[name="cls"]').forEach(r=>r.addEventListener("change",()=>setCategory(r.value)));
+$("boardFilter").addEventListener("change",e=>{ state.board=e.target.value; renderProducts(); });
+$("subjectFilter").addEventListener("change",e=>{ state.subject=e.target.value; renderProducts(); });
+$("sortSelect").addEventListener("change",e=>{ state.sort=e.target.value; renderProducts(); });
+$("ratingFilter").addEventListener("change",e=>{ state.rating4=e.target.checked; renderProducts(); });
+$("dealFilter").addEventListener("change",e=>{ state.deals=e.target.checked; renderProducts(); });
+["minPrice","maxPrice"].forEach(id=>$(id).addEventListener("input",()=>{
+  const min = parseFloat($("minPrice").value), max = parseFloat($("maxPrice").value);
+  state.min = isNaN(min)?null:min; state.max = isNaN(max)?null:max; renderProducts();
+}));
+
+function clearAllFilters(){
+  state = { cat:"All", board:"All", subject:"All", min:null, max:null, rating4:false, deals:false, sort:"featured", query:"" };
+  $("boardFilter").value="All"; $("subjectFilter").value="All"; $("sortSelect").value="featured";
+  $("minPrice").value=""; $("maxPrice").value=""; $("searchInput").value=""; $("searchCat").value="All";
+  $("ratingFilter").checked=false; $("dealFilter").checked=false;
+  document.querySelectorAll('#subnav button[data-cat]').forEach(b=>b.classList.toggle("active",b.dataset.cat==="All"));
+  document.querySelectorAll('input[name="cls"]').forEach(r=>r.checked=(r.value==="All"));
+  renderProducts(); showToast("Filters cleared.");
+}
+$("clearFilters").addEventListener("click", clearAllFilters);
+
+$("cartOpenBtn").addEventListener("click", openCart);
+$("cartCloseBtn").addEventListener("click", closeCart);
+$("overlay").addEventListener("click", closeCart);
+$("checkoutBtn").addEventListener("click", openCheckout);
+$("payOptions").addEventListener("click", e=>{
+  const opt = e.target.closest(".pay-opt"); if(!opt) return;
+  document.querySelectorAll(".pay-opt").forEach(o=>o.classList.remove("selected"));
+  opt.classList.add("selected"); selectedPay = opt.dataset.pay;
+});
+
+/* populate subjects + stats, then first render */
+$("subjectFilter").innerHTML = '<option value="All">All subjects</option>' +
+  [...new Set(PRODUCTS.map(p=>p.subject))].sort().map(s=>`<option>${s}</option>`).join("");
+$("statProducts").textContent = PRODUCTS.length;
+updateCartUI();
+renderProducts();
+</script>
+</body>
+</html>
